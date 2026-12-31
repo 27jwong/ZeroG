@@ -1,12 +1,12 @@
 {
   "id": "standby-mode",
-  "name": "Standby Mode",
+  "name": "Revamped Standby",
   "author": "Jeffrey Wong",
   "version": "0.1.3",
   "channel": "beta",
   "experimental": true,
   "description": "Revamped Standby Mode with a See-Through Screen option as well as more custom activation/deactivation conditions.",
-  "notes": "0.1.3 only adds a picture and a new description, the module itself is the same as 0.1.1. Made for StarPilot testing and tested on a comma 3X. Install while parked with more than 6 GB free, then restart. The settings are in System > Custom Display Settings > Standby Mode on the comma. See-Through Screen only works on the comma 3/3X. It's off by default, and you'll need to calibrate it in Park with the car on. The picture lines up for one eye at a time, things much closer than 18 m won't line up exactly, and it follows your head about 0.1-0.2 s late. Red alerts always wake the screen. Orange alerts depend on your New Alerts and Conflict Priority settings. Engaging or disengaging doesn't light up the screen unless you set it to. To go back to stock, disable or uninstall Standby Mode in ZeroG > Installed while parked, then restart. If startup checks fail after installing, restart again to roll back.",
+  "notes": "0.1.3 only adds a picture and changes the name and description, the module itself is the same as 0.1.1. Made for StarPilot testing and tested on a comma 3X. Install while parked with more than 6 GB free, then restart. The settings are in System > Custom Display Settings > Standby Mode on the comma. See-Through Screen only works on the comma 3/3X. It's off by default, and you'll need to calibrate it in Park with the car on. The picture lines up for one eye at a time, things much closer than 18 m won't line up exactly, and it follows your head about 0.1-0.2 s late. Red alerts always wake the screen. Orange alerts depend on your New Alerts and Conflict Priority settings. Engaging or disengaging doesn't light up the screen unless you set it to. To go back to stock, disable or uninstall Revamped Standby in ZeroG > Installed while parked, then restart. If startup checks fail after installing, restart again to roll back.",
   "pictures": [
     "pictures/see-through-screen.jpg"
   ],

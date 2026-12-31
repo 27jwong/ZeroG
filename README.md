@@ -11,7 +11,7 @@ Revamped Standby Mode for [StarPilot](https://github.com/StarPilotHQ/StarPilot),
 
 ## Installing
 
-1. In Galaxy, open ZeroG > Sources, enter `27jwong/ZeroG` under Add a source, and tap Find packages. Standby Mode will then show up in Browse.
+1. In Galaxy, open ZeroG > Sources, enter `27jwong/ZeroG` under Add a source, and tap Find packages. Revamped Standby will then show up in Browse.
 2. Install it while parked, with more than 6 GB free space. Give the device about 15-20 minutes to rebuild the software.
 3. Restart the device.
 
