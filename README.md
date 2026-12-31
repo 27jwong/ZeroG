@@ -86,7 +86,7 @@ The same settings are on Galaxy's display page, with numbers in place of the dra
 
 ### Limitations
 
-- Image resolution and latency limit the convincingness off the illusion. In particular, small or fast-moving objects don't show up well.
+- Image resolution and latency limit the convincingness of the illusion. In particular, small or fast-moving objects don't show up well.
 - A single display panel can only produce an image aligned to one eye at any given time. It is recommended to align the image to your dominant eye and focus your gaze just past the device for maximum effect.
 - The image is drawn as if it's 18 m away. Things much closer than that won't line up exactly.
 - When you move your head, the picture follows about 0.1-0.2 s later.
