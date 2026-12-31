@@ -1,5 +1,7 @@
 # See-Through Screen for comma 3/3X
 
+![See-Through Screen on a comma 3X, showing the front of the truck parked behind the device](images/see-through-screen.jpg)
+
 Revamped Standby Mode for [StarPilot](https://github.com/StarPilotHQ/StarPilot), as a ZeroG module. It has two parts:
 
 - **Standby Mode** lets you choose what turns the driving screen on/off during a drive. It replaces Turn Off Comma Screen.
