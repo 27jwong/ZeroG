@@ -1,137 +1,17 @@
 {
   "format": 13,
+  "name": "Jeffrey Wong",
   "modules": [
     {
-      "author": "Jeffrey Wong",
-      "base": "ebda0f09c195ef4cbe2e8cf602a94a4669dec18d",
-      "categories": [],
-      "channel": "beta",
-      "description": "Choose when the driving screen turns off and what brings it back: drives starting or ending, alerts, engagement, overrides, turn signals, low model confidence or low speed. On a comma 3 or 3X the sleeping screen can also show the road the comma hides, lined up with where your head is. The settings are on StarPilot's own pages: System > Custom Display Settings > Standby Mode.",
-      "experimental": true,
-      "files": [
-        {
-          "path": "extension/hooks.py",
-          "sha256": "787dbfa8936508bf7fcfdf174803b4999c614fbbb78e14168f67c0acfb0035d8",
-          "size": 427
-        },
-        {
-          "path": "openpilot/selfdrive/ui/ui.py",
-          "sha256": "78d5d5a8eddcebe7dc6f65d8d022b9d43aa3c7f5a19e18c4afe8131162629f40",
-          "size": 8029
-        },
-        {
-          "path": "openpilot/selfdrive/ui/ui_state.py",
-          "sha256": "3ff464d1fea8d26d6d52196e87687bb4739ac7290572ce9a4e2a6485d965713e",
-          "size": 35382
-        },
-        {
-          "path": "openpilot/starpilot/galaxy/setting_descriptions.py",
-          "sha256": "87da48e69539fe7e62a5f60f330c40e1e2ad96de017896ff385df832a1db9df9",
-          "size": 43750
-        },
-        {
-          "path": "openpilot/starpilot/galaxy/settings.py",
-          "sha256": "6e9747869c659f1df0b9d4f70e829ab9d899f1a3c73031569ccbb976d5d45c94",
-          "size": 66906
-        },
-        {
-          "path": "openpilot/starpilot/galaxy/toggle_backup.py",
-          "sha256": "62dc3069766f4ed8707a1e4984c89174c9736c572662e008f04a170b42d0373b",
-          "size": 7824
-        },
-        {
-          "path": "openpilot/starpilot/galaxy/web/js/setting-groups.js",
-          "sha256": "b78ce5ea9f723c647b8d0816ff3eb4b63bb51ab8111873a6b6f1cffd8bc4d8e6",
-          "size": 9156
-        },
-        {
-          "path": "openpilot/starpilot/galaxy/web/js/settings.js",
-          "sha256": "6705e2b6b30bc3dc132335d0a39b53b6d7cc012aa7bdfc51eaa5dee4d28cac3a",
-          "size": 65699
-        },
-        {
-          "path": "openpilot/starpilot/ui/display_owner.py",
-          "sha256": "feb3cf7b2fcccf040368974e1b9bdd96491aee550a416052d18b4cd958a4798b",
-          "size": 13675
-        },
-        {
-          "path": "openpilot/starpilot/ui/display_preferences.py",
-          "sha256": "b8d4cd0f6afa31d89e58f5f8417d5f42160e035f424a4cc66f9e559b595af66f",
-          "size": 9175
-        },
-        {
-          "path": "openpilot/starpilot/ui/feature_settings.py",
-          "sha256": "e00b3817e8700c86bbaa3b37aa0d43aea5c452fccb6c0f643ee45a06a9fb75cb",
-          "size": 25204
-        },
-        {
-          "path": "openpilot/starpilot/ui/feature_settings_state.py",
-          "sha256": "951d8bd972296fd6aa1553ff1629cc49953b1803a6a751d45e178948c12fb276",
-          "size": 31714
-        },
-        {
-          "path": "openpilot/starpilot/ui/preview_shell.py",
-          "sha256": "7ecf49670c98a1443ab7427b4d54f90e441245e8110dbfcfd92c1e51a52a74bc",
-          "size": 16778
-        },
-        {
-          "path": "openpilot/starpilot/ui/runtime_app.py",
-          "sha256": "c01045eba3005755fbbdcabb79f11bc9e3e48e2dae0eceda61ca749db0e2cb01",
-          "size": 120214
-        },
-        {
-          "path": "openpilot/starpilot/ui/screen_wake.py",
-          "sha256": "371490502fdccc0cd3be27d30a504786e4256a7b3852c89b53f25d2423c66594",
-          "size": 5697
-        },
-        {
-          "path": "openpilot/starpilot/ui/see_through.py",
-          "sha256": "6ee3986e162d67c926ff2de1d1f700b4c43b4a8a0b07ab1382ac199824495ed1",
-          "size": 27573
-        },
-        {
-          "path": "openpilot/starpilot/ui/see_through_settings.py",
-          "sha256": "dd96fe2857da964c37c6319f93552c383c1451ba682967e2082706bb90a98973",
-          "size": 4359
-        },
-        {
-          "path": "openpilot/starpilot/ui/standby_storage.py",
-          "sha256": "fca12f8fc6c1392fc49b267855d0794d7cc0d95dd89f3fd0df97ff1dec8e69e3",
-          "size": 834
-        },
-        {
-          "path": "openpilot/starpilot/ui/umbra/menu_icons.py",
-          "sha256": "15f4a4cf6c2ccf72c622565291556ed32b35855269ea394f6d524df9f9dc39de",
-          "size": 21838
-        },
-        {
-          "path": "openpilot/system/ui/lib/application.py",
-          "sha256": "9b84174010ee24b2ca9493775b40808f9705b999f943522ec9da7b761de58787",
-          "size": 42701
-        }
-      ],
       "id": "standby-mode",
       "name": "Standby Mode",
-      "port": {
-        "dashcam": false,
-        "extension": {
-          "access": [
-            "python",
-            "display",
-            "head_pose"
-          ],
-          "bindings": {
-            "road.render": {
-              "handler": "road",
-              "priority": 100
-            }
-          },
-          "version": 1
-        },
-        "firmware": {},
-        "platforms": [],
-        "system": true
-      },
+      "author": "Jeffrey Wong",
+      "version": "0.1.2",
+      "channel": "beta",
+      "experimental": true,
+      "description": "Choose when the driving screen turns off and what brings it back: drives starting or ending, alerts, engagement, overrides, turn signals, low model confidence or low speed. On a comma 3 or 3X the sleeping screen can also show the road the comma hides, lined up with where your head is. The settings are on StarPilot's own pages: System > Custom Display Settings > Standby Mode.",
+      "notes": "0.1.2 only updates the package details, the module itself is the same as 0.1.1. Made for StarPilot testing and tested on a comma 3X. Install while parked with more than 6 GB free, then restart. See-Through Screen only works on the comma 3/3X. It's off by default, and you'll need to calibrate it in Park with the car on. The picture lines up for one eye at a time, things much closer than 18 m won't line up exactly, and it follows your head about 0.1-0.2 s late. Red alerts always wake the screen. Orange alerts depend on your New Alerts and Conflict Priority settings. Engaging or disengaging doesn't light up the screen unless you set it to. To go back to stock, disable or uninstall Standby Mode in ZeroG > Installed while parked, then restart. If startup checks fail after installing, restart again to roll back.",
+      "base": "ebda0f09c195ef4cbe2e8cf602a94a4669dec18d",
       "requires": {
         "openpilot/selfdrive/ui/ui.py": "f3397327d90b1c0a7c4d3d1dd4eabc1692a90fd9",
         "openpilot/selfdrive/ui/ui_state.py": "07238fc5a328ce3e6cc639a64479a3fc387d6a5d",
@@ -149,8 +29,128 @@
         "openpilot/starpilot/ui/umbra/menu_icons.py": "dc546e6573658fed9baec1725faff4ab0e3c665a",
         "openpilot/system/ui/lib/application.py": "866659c9c2dcccded233efe6e34ee7e9a2fa36a6"
       },
-      "version": "0.1.1"
+      "port": {
+        "dashcam": false,
+        "firmware": {},
+        "platforms": [],
+        "system": true,
+        "extension": {
+          "access": [
+            "python",
+            "display",
+            "head_pose"
+          ],
+          "bindings": {
+            "road.render": {
+              "handler": "road",
+              "priority": 100
+            }
+          },
+          "version": 1
+        }
+      },
+      "files": [
+        {
+          "path": "extension/hooks.py",
+          "size": 427,
+          "sha256": "787dbfa8936508bf7fcfdf174803b4999c614fbbb78e14168f67c0acfb0035d8"
+        },
+        {
+          "path": "openpilot/selfdrive/ui/ui.py",
+          "size": 8029,
+          "sha256": "78d5d5a8eddcebe7dc6f65d8d022b9d43aa3c7f5a19e18c4afe8131162629f40"
+        },
+        {
+          "path": "openpilot/selfdrive/ui/ui_state.py",
+          "size": 35382,
+          "sha256": "3ff464d1fea8d26d6d52196e87687bb4739ac7290572ce9a4e2a6485d965713e"
+        },
+        {
+          "path": "openpilot/starpilot/galaxy/setting_descriptions.py",
+          "size": 43750,
+          "sha256": "87da48e69539fe7e62a5f60f330c40e1e2ad96de017896ff385df832a1db9df9"
+        },
+        {
+          "path": "openpilot/starpilot/galaxy/settings.py",
+          "size": 66906,
+          "sha256": "6e9747869c659f1df0b9d4f70e829ab9d899f1a3c73031569ccbb976d5d45c94"
+        },
+        {
+          "path": "openpilot/starpilot/galaxy/toggle_backup.py",
+          "size": 7824,
+          "sha256": "62dc3069766f4ed8707a1e4984c89174c9736c572662e008f04a170b42d0373b"
+        },
+        {
+          "path": "openpilot/starpilot/galaxy/web/js/setting-groups.js",
+          "size": 9156,
+          "sha256": "b78ce5ea9f723c647b8d0816ff3eb4b63bb51ab8111873a6b6f1cffd8bc4d8e6"
+        },
+        {
+          "path": "openpilot/starpilot/galaxy/web/js/settings.js",
+          "size": 65699,
+          "sha256": "6705e2b6b30bc3dc132335d0a39b53b6d7cc012aa7bdfc51eaa5dee4d28cac3a"
+        },
+        {
+          "path": "openpilot/starpilot/ui/display_owner.py",
+          "size": 13675,
+          "sha256": "feb3cf7b2fcccf040368974e1b9bdd96491aee550a416052d18b4cd958a4798b"
+        },
+        {
+          "path": "openpilot/starpilot/ui/display_preferences.py",
+          "size": 9175,
+          "sha256": "b8d4cd0f6afa31d89e58f5f8417d5f42160e035f424a4cc66f9e559b595af66f"
+        },
+        {
+          "path": "openpilot/starpilot/ui/feature_settings.py",
+          "size": 25204,
+          "sha256": "e00b3817e8700c86bbaa3b37aa0d43aea5c452fccb6c0f643ee45a06a9fb75cb"
+        },
+        {
+          "path": "openpilot/starpilot/ui/feature_settings_state.py",
+          "size": 31714,
+          "sha256": "951d8bd972296fd6aa1553ff1629cc49953b1803a6a751d45e178948c12fb276"
+        },
+        {
+          "path": "openpilot/starpilot/ui/preview_shell.py",
+          "size": 16778,
+          "sha256": "7ecf49670c98a1443ab7427b4d54f90e441245e8110dbfcfd92c1e51a52a74bc"
+        },
+        {
+          "path": "openpilot/starpilot/ui/runtime_app.py",
+          "size": 120214,
+          "sha256": "c01045eba3005755fbbdcabb79f11bc9e3e48e2dae0eceda61ca749db0e2cb01"
+        },
+        {
+          "path": "openpilot/starpilot/ui/screen_wake.py",
+          "size": 5697,
+          "sha256": "371490502fdccc0cd3be27d30a504786e4256a7b3852c89b53f25d2423c66594"
+        },
+        {
+          "path": "openpilot/starpilot/ui/see_through.py",
+          "size": 27573,
+          "sha256": "6ee3986e162d67c926ff2de1d1f700b4c43b4a8a0b07ab1382ac199824495ed1"
+        },
+        {
+          "path": "openpilot/starpilot/ui/see_through_settings.py",
+          "size": 4359,
+          "sha256": "dd96fe2857da964c37c6319f93552c383c1451ba682967e2082706bb90a98973"
+        },
+        {
+          "path": "openpilot/starpilot/ui/standby_storage.py",
+          "size": 834,
+          "sha256": "fca12f8fc6c1392fc49b267855d0794d7cc0d95dd89f3fd0df97ff1dec8e69e3"
+        },
+        {
+          "path": "openpilot/starpilot/ui/umbra/menu_icons.py",
+          "size": 21838,
+          "sha256": "15f4a4cf6c2ccf72c622565291556ed32b35855269ea394f6d524df9f9dc39de"
+        },
+        {
+          "path": "openpilot/system/ui/lib/application.py",
+          "size": 42701,
+          "sha256": "9b84174010ee24b2ca9493775b40808f9705b999f943522ec9da7b761de58787"
+        }
+      ]
     }
-  ],
-  "name": "Jeffrey Wong"
+  ]
 }

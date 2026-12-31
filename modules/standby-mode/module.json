@@ -1,0 +1,48 @@
+{
+  "id": "standby-mode",
+  "name": "Standby Mode",
+  "author": "Jeffrey Wong",
+  "version": "0.1.2",
+  "channel": "beta",
+  "experimental": true,
+  "description": "Choose when the driving screen turns off and what brings it back: drives starting or ending, alerts, engagement, overrides, turn signals, low model confidence or low speed. On a comma 3 or 3X the sleeping screen can also show the road the comma hides, lined up with where your head is. The settings are on StarPilot's own pages: System > Custom Display Settings > Standby Mode.",
+  "notes": "0.1.2 only updates the package details, the module itself is the same as 0.1.1. Made for StarPilot testing and tested on a comma 3X. Install while parked with more than 6 GB free, then restart. See-Through Screen only works on the comma 3/3X. It's off by default, and you'll need to calibrate it in Park with the car on. The picture lines up for one eye at a time, things much closer than 18 m won't line up exactly, and it follows your head about 0.1-0.2 s late. Red alerts always wake the screen. Orange alerts depend on your New Alerts and Conflict Priority settings. Engaging or disengaging doesn't light up the screen unless you set it to. To go back to stock, disable or uninstall Standby Mode in ZeroG > Installed while parked, then restart. If startup checks fail after installing, restart again to roll back.",
+  "base": "ebda0f09c195ef4cbe2e8cf602a94a4669dec18d",
+  "requires": {
+    "openpilot/selfdrive/ui/ui.py": "f3397327d90b1c0a7c4d3d1dd4eabc1692a90fd9",
+    "openpilot/selfdrive/ui/ui_state.py": "07238fc5a328ce3e6cc639a64479a3fc387d6a5d",
+    "openpilot/starpilot/galaxy/setting_descriptions.py": "7d33c4c2d22b2f4bf6da6f643b7c24b8d094df2f",
+    "openpilot/starpilot/galaxy/settings.py": "6ed865a3eb934e3d953970e4f07bf3b649a16331",
+    "openpilot/starpilot/galaxy/toggle_backup.py": "ec92f3fef76f12ef31068975b0fdb9f4ad71b3bd",
+    "openpilot/starpilot/galaxy/web/js/setting-groups.js": "2f0f9a38c54bee5d0a06c40fd70df8d3dc2189da",
+    "openpilot/starpilot/galaxy/web/js/settings.js": "aead14dd96bb1b57ccce7368c26ed6a8b1fa5e15",
+    "openpilot/starpilot/ui/display_owner.py": "988a149cb55382b6bab3069409634113b55d0842",
+    "openpilot/starpilot/ui/display_preferences.py": "1157f67b040fb119c474c2fa80942ffac489a764",
+    "openpilot/starpilot/ui/feature_settings.py": "1b2880d05e067fae05f9a0fa7ebbdfced43d61b9",
+    "openpilot/starpilot/ui/feature_settings_state.py": "70156714261493ffe7474ad0f5cf650d3e1de9d3",
+    "openpilot/starpilot/ui/preview_shell.py": "e494fbb89ba7a2ea78d114ccb1c73bbc7eb56aae",
+    "openpilot/starpilot/ui/runtime_app.py": "74b9a5a9399650a6c9182c8d0aff2d2b7c02d412",
+    "openpilot/starpilot/ui/umbra/menu_icons.py": "dc546e6573658fed9baec1725faff4ab0e3c665a",
+    "openpilot/system/ui/lib/application.py": "866659c9c2dcccded233efe6e34ee7e9a2fa36a6"
+  },
+  "port": {
+    "dashcam": false,
+    "firmware": {},
+    "platforms": [],
+    "system": true
+  },
+  "extension": {
+    "access": [
+      "python",
+      "display",
+      "head_pose"
+    ],
+    "bindings": {
+      "road.render": {
+        "handler": "road",
+        "priority": 100
+      }
+    },
+    "version": 1
+  }
+}
