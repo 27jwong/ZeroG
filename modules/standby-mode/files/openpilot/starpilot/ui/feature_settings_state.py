@@ -132,6 +132,7 @@ class FeatureRow:
   status: bool = False  # a read-only status: Galaxy shows it normally instead of grayed
   links: tuple[tuple[str, str], ...] = ()  # (label, https URL) buttons shown in Galaxy
   collapsed: bool = False  # a heading whose rows are hidden until it is opened
+  open_label: str = "Open"  # on the large screen's button to its page
   learned_value: str = field(default='', compare=False, repr=False)
   accepted_finding_value: float | None = None
   coordinate_locked: bool | None = None

@@ -566,6 +566,6 @@ def with_settings_row(rows: tuple[FeatureRow, ...], owner: SeeThroughOwner) -> t
   """Standby Mode's page on the comma itself, with See-Through Screen under the timer: a switch that also opens the set-up page."""
   if not supported():
     return rows
-  row = replace(owner.rows()[0], page=PARAM)
+  row = replace(owner.rows()[0], page=PARAM, open_label="Calibrate")
   after = next((i for i, other in enumerate(rows, 1) if other.key == SCREEN_OFF_MINUTES), len(rows))
   return rows[:after] + (row,) + rows[after:]

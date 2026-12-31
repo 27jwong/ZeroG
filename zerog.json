@@ -60,9 +60,14 @@
           "size": 9175
         },
         {
+          "path": "openpilot/starpilot/ui/feature_settings.py",
+          "sha256": "e00b3817e8700c86bbaa3b37aa0d43aea5c452fccb6c0f643ee45a06a9fb75cb",
+          "size": 25204
+        },
+        {
           "path": "openpilot/starpilot/ui/feature_settings_state.py",
-          "sha256": "8a5794beae4a42fd939aae6c14d6e204117e62db4c5757463679c3b14d75f5c2",
-          "size": 31643
+          "sha256": "951d8bd972296fd6aa1553ff1629cc49953b1803a6a751d45e178948c12fb276",
+          "size": 31714
         },
         {
           "path": "openpilot/starpilot/ui/preview_shell.py",
@@ -81,8 +86,8 @@
         },
         {
           "path": "openpilot/starpilot/ui/see_through.py",
-          "sha256": "0efc9086c129e187f61f6ce6811e391040372a837274a8bd23a4531fc31646ad",
-          "size": 27549
+          "sha256": "6ee3986e162d67c926ff2de1d1f700b4c43b4a8a0b07ab1382ac199824495ed1",
+          "size": 27573
         },
         {
           "path": "openpilot/starpilot/ui/see_through_settings.py",
@@ -137,13 +142,14 @@
         "openpilot/starpilot/galaxy/web/js/settings.js": "aead14dd96bb1b57ccce7368c26ed6a8b1fa5e15",
         "openpilot/starpilot/ui/display_owner.py": "988a149cb55382b6bab3069409634113b55d0842",
         "openpilot/starpilot/ui/display_preferences.py": "1157f67b040fb119c474c2fa80942ffac489a764",
+        "openpilot/starpilot/ui/feature_settings.py": "1b2880d05e067fae05f9a0fa7ebbdfced43d61b9",
         "openpilot/starpilot/ui/feature_settings_state.py": "70156714261493ffe7474ad0f5cf650d3e1de9d3",
         "openpilot/starpilot/ui/preview_shell.py": "e494fbb89ba7a2ea78d114ccb1c73bbc7eb56aae",
         "openpilot/starpilot/ui/runtime_app.py": "74b9a5a9399650a6c9182c8d0aff2d2b7c02d412",
         "openpilot/starpilot/ui/umbra/menu_icons.py": "dc546e6573658fed9baec1725faff4ab0e3c665a",
         "openpilot/system/ui/lib/application.py": "866659c9c2dcccded233efe6e34ee7e9a2fa36a6"
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ],
   "name": "Jeffrey Wong"
