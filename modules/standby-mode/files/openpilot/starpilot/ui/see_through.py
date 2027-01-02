@@ -28,6 +28,7 @@ from openpilot.starpilot.ui.feature_settings_state import FeatureRow
 from openpilot.starpilot.ui.onroad import OnroadView
 from openpilot.starpilot.ui.presentation import Profile
 from openpilot.starpilot.ui.raylib import rl
+from openpilot.starpilot.ui.render_target import modelview_scale
 from openpilot.starpilot.ui.see_through_settings import DEFAULTS, DISTANCE_LIMITS, EYES, PARAM, SHIFT_LIMIT, SeeThroughOwner, read_settings, supported
 from openpilot.system.ui.lib.application import FontWeight, MouseEvent, MousePos, TextAlignment, gui_app
 from openpilot.system.ui.lib.multilang import tr
@@ -68,64 +69,74 @@ PICTURE_AGE = 0.07  # seconds, on average, from the camera taking a picture to t
 CAMERA_PERIOD, CABIN_LATER = 0.05, 0.025  # seconds; camerad starts the cabin camera half a period after the wide one
 FACE_FOUND = 0.038  # seconds from the cabin camera's start of frame to its face reading, at the least: on some drives 53 by turns
 FACE_LATE = 0.022  # seconds before that start of frame that the head was where the reading puts it, matched to a video from the driver's head
-SMOOTH_FPS = 60  # the cameras run at 20, but the newest picture is aimed anew for every screen frame
-PICTURE_SIZE = (540, 270)  # drawn small and stretched: one camera pixel still covers about 5 of these
+MOST_FRAMES = 3  # drawn per UI cycle, so 60 a second: the cameras run at 20, but the newest picture is aimed anew for every screen frame
+MOST_WORK = 0.5  # share of the UI's time that making pictures may take, or there are fewer: the CPU draws them
+PICTURE_SIZE = (480, 240)  # drawn small and stretched: one camera pixel still covers about 4 of these
+BEND_POINTS = (17, 9)  # spots across and down where the line of sight is worked out; straight lines between them are up to 0.05 pixels off
 FULL_LIGHT = 70.0  # the camera's light reading is 96-100 by day
 # The least of its brightness the picture keeps. The reading is already 0 on a lit street at night, where there is still plenty to see;
 # on a dark road the picture is nearly black by itself.
 NIGHT_BRIGHTNESS = 0.4
 
-SHADER = """
-  #version 300 es
-  #extension GL_OES_EGL_image_external_essl3 : enable
-  precision highp float;
-  in vec2 fragTexCoord;
-  uniform samplerExternalOES texture0;
-  uniform vec3 row0;
-  uniform vec3 row1;
-  uniform vec3 row2;
-  uniform vec2 frame_size;
-  uniform float focal;
-  uniform float light;
-  out vec4 fragColor;
-  // One camera pixel covers about 18 screen pixels, so blend with a cubic B-spline (four linear reads).
-  vec3 smooth_sample(vec2 pixel) {
-    pixel -= 0.5;
-    vec2 f = fract(pixel);
-    pixel -= f;
-    vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0;
-    vec2 w1 = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0;
-    vec2 w3 = f * f * f / 6.0;
-    vec2 near = w0 + w1;
-    vec2 a = (pixel - 0.5 + w1 / near) / frame_size;
-    vec2 b = (pixel + 1.5 + w3 / (1.0 - near)) / frame_size;
-    vec3 top = mix(texture(texture0, vec2(b.x, a.y)).rgb, texture(texture0, a).rgb, near.x);
-    vec3 bottom = mix(texture(texture0, b).rgb, texture(texture0, vec2(a.x, b.y)).rgb, near.x);
-    return mix(bottom, top, near.y);
-  }
-  // The wide camera shows grey road slightly green (on every drive checked), and the screen is far dimmer than daylight.
-  vec3 like_outside(vec3 rgb) {
-    float brightness = dot(rgb, vec3(0.299, 0.587, 0.114));
-    rgb = clamp(rgb + min(brightness / 0.2, 1.0) * vec3(0.0375, -0.019, 0.0), 0.0, 1.0);
-    rgb = pow(rgb, vec3(2.2));
-    rgb *= 3.0 / (1.0 + 2.0 * max(rgb.r, max(rgb.g, rgb.b)));  // up to 3 times brighter without clipping or changing the hue
-    return pow(rgb, vec3(1.0 / 2.2));
-  }
-  void main() {
-    vec3 screen = vec3(fragTexCoord, 1.0);
-    vec3 ray = vec3(dot(row0, screen), dot(row1, screen), dot(row2, screen));
-    float off_axis = max(length(ray.xy), 1e-6);
-    vec2 pixel = 0.5 * frame_size + focal * atan(off_axis, ray.z) / off_axis * ray.xy;
-    fragColor = vec4(light * like_outside(smooth_sample(pixel)), 1.0);
-  }
-  """
+LUMA = np.array([0.299, 0.587, 0.114], dtype=np.float32)
+# The wide camera shows grey road slightly green (on every drive checked), and the screen is far dimmer than daylight.
+LESS_GREEN = np.array([0.0375, -0.019, 0.0], dtype=np.float32)
+# How much brighter to show a pixel, by its brightest color: up to 3 times the light, without clipping or changing the hue.
+BRIGHTER = ((3.0 / (1.0 + 2.0 * np.linspace(0.0, 1.0, 1025) ** 2.2)) ** (1 / 2.2)).astype(np.float32)
 
 
-UNIFORM_TYPES = {
-  **dict.fromkeys(("row0", "row1", "row2"), rl.ShaderUniformDataType.SHADER_UNIFORM_VEC3),
-  "frame_size": rl.ShaderUniformDataType.SHADER_UNIFORM_VEC2,
-  **dict.fromkeys(("focal", "light"), rl.ShaderUniformDataType.SHADER_UNIFORM_FLOAT),
-}
+def like_outside(rgb: np.ndarray, light: float) -> np.ndarray:
+  """The camera's colors as they should look on the screen, dimmed to that light."""
+  rgb = rgb.astype(np.float32) / 255
+  rgb = np.clip(rgb + np.minimum(rgb @ LUMA / 0.2, 1.0)[..., None] * LESS_GREEN, 0.0, 1.0)
+  brightest = np.maximum(np.maximum(rgb[..., 0], rgb[..., 1]), rgb[..., 2])
+  gain = BRIGHTER[np.rint(brightest * (len(BRIGHTER) - 1)).astype(np.intp)]
+  return np.rint(255 * light * gain[..., None] * rgb).astype(np.uint8)
+
+
+def _between(spots: int, points: int) -> np.ndarray:
+  """Weights that fill in evenly spaced spots from fewer points, the first and last of which are on the edges."""
+  place = (np.arange(spots) + 0.5) / spots * (points - 1)
+  return np.maximum(1.0 - np.abs(place[:, None] - np.arange(points)), 0.0).astype(np.float32)
+
+
+ACROSS, DOWN = (_between(spots, points) for spots, points in zip(PICTURE_SIZE, BEND_POINTS, strict=True))
+
+
+def camera_pixels(rows: np.ndarray, width: int, height: int) -> tuple[np.ndarray, np.ndarray]:
+  """Which pixels of the wide camera's picture, across and down, the eye sees at BEND_POINTS of the screen."""
+  right, down = (np.linspace(0.0, 1.0, points) for points in BEND_POINTS)
+  x, y, z = np.moveaxis(np.stack(np.broadcast_arrays(right, down[:, None], 1.0), axis=-1) @ np.asarray(rows).T, -1, 0)
+  off_axis = np.maximum(np.hypot(x, y), 1e-6)
+  scale = WIDE_FOCAL * np.arctan2(off_axis, z) / off_axis
+  return width / 2 + scale * x - 0.5, height / 2 + scale * y - 0.5
+
+
+def _blur(camera_pixel: float) -> np.ndarray:
+  """Smooths over one camera pixel, which is that wide in the picture. With the linear bending before it, this makes a cubic B-spline."""
+  reach = math.ceil(camera_pixel)
+  weights = np.maximum(camera_pixel - np.abs(np.arange(-reach, reach + 1)), 0.0)
+  return (weights / weights.sum()).astype(np.float32)
+
+
+def draw_picture(frame, rows: np.ndarray, light: float) -> np.ndarray:
+  """What the eye sees through the screen, PICTURE_SIZE in RGBA, from a wide camera frame and lines_of_sight()."""
+  import cv2
+  x, y = camera_pixels(rows, frame.width, frame.height)
+  # Only the piece of the frame that shows, with a little around it. Chroma comes in pairs, so its edges are even.
+  (left, right), (top, bottom) = ((int(np.clip(seen.min() - 1, 0, size - 8)) // 2 * 2, int(np.clip(seen.max() + 3, 8, size)) // 2 * 2)
+                                  for seen, size in ((x, frame.width), (y, frame.height)))
+  data = np.frombuffer(frame.data, dtype=np.uint8)
+  luma = data[:frame.stride * frame.height].reshape(frame.height, frame.stride)[top:bottom, left:right]
+  chroma = data[frame.uv_offset:frame.uv_offset + frame.stride * (frame.height // 2)].reshape(frame.height // 2, frame.stride // 2, 2)
+  piece = like_outside(cv2.cvtColorTwoPlane(luma, chroma[top // 2:bottom // 2, left // 2:right // 2], cv2.COLOR_YUV2RGB_NV12), light)
+
+  across, down = (DOWN @ (seen - start).astype(np.float32) @ ACROSS.T for seen, start in ((x, left), (y, top)))
+  picture = cv2.remap(piece, across, down, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+  width, height = PICTURE_SIZE
+  wide = width / np.hypot(x[:, -1] - x[:, 0], y[:, -1] - y[:, 0]).mean()
+  tall = height / np.hypot(x[-1] - x[0], y[-1] - y[0]).mean()
+  return cv2.cvtColor(cv2.sepFilter2D(picture, -1, _blur(wide), _blur(tall), borderType=cv2.BORDER_REPLICATE), cv2.COLOR_RGB2RGBA)
 
 
 def eye_position(face, distance: float, eye: int) -> np.ndarray:
@@ -147,7 +158,7 @@ def face_time(heard: float, wide_start: float) -> float:
 
 
 def lines_of_sight(eye: np.ndarray, shift, wide_from_device_euler, road_euler, travel: float = 0.0, turned=(0.0, 0.0, 0.0)) -> np.ndarray:
-  """The shader's rows: what the eye sees through each spot of the screen, as seen by the wide camera.
+  """Three rows, for draw_picture(): what the eye sees through each spot of the screen, as seen by the wide camera.
 
   The camera's picture is from before the car went `travel` metres and `turned` (radians: rolled right, nose up, to the right).
   """
@@ -179,22 +190,16 @@ def camera_alignment() -> tuple[list[float], list[float]]:
 
 
 class WideWindow(CameraView):
-  FRAGMENT_SHADER = SHADER
+  """Only keeps the newest wide camera frame; see draw_picture() for what is shown of it."""
 
   def __init__(self):
     super().__init__("camerad", VisionStreamType.VISION_STREAM_WIDE_ROAD)
-    self.uniforms: dict[str, np.ndarray] = {}
+    if not self._software_renderer:
+      raise RuntimeError("See-Through Screen can only draw on a screen that the CPU draws")
 
   def _init_clients(self, name, stream_type):
     self._clients = {stream_type: VisionIpcClient(name, stream_type, conflate=True)}
     self.client = self._clients[stream_type]
-
-  def _init_color_uniforms(self, stream_type):
-    self._locations = {name: rl.get_shader_location(self.shader, name) for name in UNIFORM_TYPES}
-
-  def _update_texture_color_filtering(self):
-    for name, value in self.uniforms.items():
-      rl.set_shader_value(self.shader, self._locations[name], np.asarray(value, dtype=np.float32), UNIFORM_TYPES[name])
 
 
 class Turning:
@@ -292,7 +297,7 @@ class SeeThrough:
     self._window: WideWindow | None = None
     self._frame_id = -1
     self._frame_time = -np.inf
-    self._small: rl.RenderTexture | None = None
+    self._picture: np.ndarray | None = None
     self._gyro = None
     self._sm: messaging.SubMaster | None = None
     self._turning = Turning()
@@ -303,6 +308,7 @@ class SeeThrough:
     self.face_seen = False
     self._failed = False
     self._cycles = 0
+    self._work = 0.0  # seconds a picture takes, lately
 
   def use(self, settings: dict) -> None:
     self._settings = settings
@@ -323,7 +329,7 @@ class SeeThrough:
       if self._window is None:
         self._window = WideWindow()
       window = self._window
-      if not window._use_egl or not window._poll_camera():
+      if not window._poll_camera():
         return False
       if window.client.frame_id != self._frame_id:
         self._frame_id = window.client.frame_id
@@ -334,61 +340,58 @@ class SeeThrough:
       return False
 
   def prepare(self, light: float = 1.0) -> bool:
-    """Draw the newest picture off-screen, ready for draw(). False when there is none.
-
-    Only between frames: on the comma a frame is itself drawn off-screen, and ending this drawing would cut that one off (all black).
-    """
+    """Make the newest picture, ready for draw(). False when there is none."""
     if not self.poll():
       return False
     try:
       window = self._window
       frame = window.frame
-      if self._small is None:
-        self._small = rl.load_render_texture(*PICTURE_SIZE)
-        rl.set_texture_filter(self._small.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
-        rl.set_texture_wrap(self._small.texture, rl.TextureWrap.TEXTURE_WRAP_CLAMP)
       self._listen()
       self._look(window.client.timestamp_sof / 1e9)
       shown = time.clock_gettime(time.CLOCK_BOOTTIME) + SHOWN_LATER
       eye = eye_position(self._head.at(shown) + self._sway(shown), self._settings["distance"] / 100, self._settings["eye"])
       motion = self._motion(window.client.timestamp_sof / 1e9 + PICTURE_TAKEN, shown)
       rows = lines_of_sight(eye, self._settings["shift"], *camera_alignment(), *motion)
-      window.uniforms = {"row0": rows[0], "row1": rows[1], "row2": rows[2],
-                         "frame_size": (frame.width, frame.height), "focal": [WIDE_FOCAL], "light": [light]}
-      width, height = PICTURE_SIZE
-      rl.begin_texture_mode(self._small)
-      try:
-        window._render_egl(rl.Rectangle(0, 0, frame.width, frame.height), rl.Rectangle(0, 0, width, height))
-      finally:
-        rl.end_texture_mode()  # or the whole UI would keep drawing in here, unseen
+      self._picture = draw_picture(frame, rows, light)
       return True
     except Exception:
       self._fail()
       return False
 
   def draw(self, rect: rl.Rectangle) -> None:
-    """Show the picture that prepare() has just drawn."""
-    width, height = PICTURE_SIZE
-    rl.draw_texture_pro(self._small.texture, rl.Rectangle(0, 0, width, -height), rect, rl.Vector2(0, 0), 0.0, rl.WHITE)
+    """Show the picture that prepare() has just made."""
+    try:
+      import cv2
+      scale_x, scale_y = modelview_scale()  # StarPilot draws the 3X's screen smaller, and the display enlarges it
+      width, height = round(rect.width * scale_x), round(rect.height * scale_y)
+      pixels = cv2.resize(self._picture, (width, height), interpolation=cv2.INTER_LINEAR)  # several times faster than blit's own stretching
+      rl.cpu.target_raylib()
+      rl.cpu.blit(pixels, width, height, 4 * width, False, rl.Rectangle(0, 0, width, height), rect, rl.Vector2(0, 0), 0.0, rl.WHITE, False)
+    except Exception:
+      self._fail()
 
   def draw_asleep(self, width: int, height: int) -> bool:
     """One UI cycle of a sleeping screen, in several smooth frames. False when it is dark and nothing was drawn."""
     if not device.sleep_lit:
       return False
-    began, frames = time.monotonic(), max(SMOOTH_FPS // gui_app.target_fps, 1)
-    rl.set_target_fps(SMOOTH_FPS)
+    began, working = time.monotonic(), 0.0
+    frames = min(max(int(MOST_WORK / gui_app.target_fps / max(self._work, 1e-3)), 1), MOST_FRAMES)
+    rl.set_target_fps(frames * gui_app.target_fps)
     for _ in range(frames):
+      started = time.monotonic()
       # At night the camera brightens the road and the backlight stops at 30%, so dim the picture itself.
       live = self.prepare(min(max(ui_state.light_sensor / FULL_LIGHT, NIGHT_BRIGHTNESS), 1.0))
       rl.begin_drawing()
       rl.clear_background(rl.BLACK)
       if live:
         self.draw(rl.Rectangle(0, 0, width, height))
-      rl.end_drawing()
+      working += time.monotonic() - started
+      rl.end_drawing()  # waits for the screen
     rl.set_target_fps(gui_app.target_fps)
+    self._work += 0.05 * (working / frames - self._work)
     self._cycles += 1
     if self._cycles % 600 == 0:  # about every 30 s; uiDebug says nothing while the screen is asleep
-      cloudlog.debug(f"see-through drew {frames} frames in {1000 * (time.monotonic() - began):.0f} ms")
+      cloudlog.debug(f"see-through drew {frames} frames in {1000 * (time.monotonic() - began):.0f} ms, working {1000 * self._work:.1f} ms on each")
     return True
 
   def _fail(self) -> None:

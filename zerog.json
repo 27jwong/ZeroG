@@ -6,31 +6,31 @@
       "id": "standby-mode",
       "name": "Revamped Standby",
       "author": "Jeffrey Wong",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "channel": "beta",
       "experimental": true,
       "description": "Revamped Standby Mode with a See-Through Screen option as well as more custom activation/deactivation conditions.",
-      "notes": "0.1.4 updates the module for the latest StarPilot testing. All of the features and settings are the same as before. Made for StarPilot testing and tested on a comma 3X. Install while parked with more than 6 GB free, then restart. The settings are in System > Custom Display Settings > Standby Mode on the comma. See-Through Screen only works on the comma 3/3X. It's off by default, and you'll need to calibrate it in Park with the car on. The picture lines up for one eye at a time, things much closer than 18 m won't line up exactly, and it follows your head about 0.1-0.2 s late. Red alerts always wake the screen. Orange alerts depend on your New Alerts and Conflict Priority settings. Engaging or disengaging doesn't light up the screen unless you set it to. To go back to stock, disable or uninstall Revamped Standby in ZeroG > Installed while parked, then restart. If startup checks fail after installing, restart again to roll back.",
+      "notes": "0.1.5 updates the module for the latest StarPilot testing, which now draws the comma 3X's screen on the CPU. See-Through Screen was rebuilt for that and should look the same. This version has been tested on a PC, but not on a comma yet. All of the settings are the same as before. Made for StarPilot testing. Install while parked with more than 6 GB free, then restart. The settings are in System > Custom Display Settings > Standby Mode on the comma. See-Through Screen only works on the comma 3/3X. It's off by default, and you'll need to calibrate it in Park with the car on. The picture lines up for one eye at a time, things much closer than 18 m won't line up exactly, and it follows your head about 0.1-0.2 s late. Red alerts always wake the screen. Orange alerts depend on your New Alerts and Conflict Priority settings. Engaging or disengaging doesn't light up the screen unless you set it to. To go back to stock, disable or uninstall Revamped Standby in ZeroG > Installed while parked, then restart. If startup checks fail after installing, restart again to roll back.",
       "pictures": [
         "pictures/see-through-screen.jpg"
       ],
-      "base": "29613f040813c1ff0fb218efdb8232845d81cee7",
+      "base": "f8befba0f683416671c411ece8b2adf434f57f3b",
       "requires": {
-        "openpilot/selfdrive/ui/ui.py": "f3397327d90b1c0a7c4d3d1dd4eabc1692a90fd9",
-        "openpilot/selfdrive/ui/ui_state.py": "07238fc5a328ce3e6cc639a64479a3fc387d6a5d",
-        "openpilot/starpilot/galaxy/setting_descriptions.py": "7d33c4c2d22b2f4bf6da6f643b7c24b8d094df2f",
-        "openpilot/starpilot/galaxy/settings.py": "6ed865a3eb934e3d953970e4f07bf3b649a16331",
+        "openpilot/selfdrive/ui/ui.py": "1b58bf7209e8ddc0b8402c272f6b79fdad553563",
+        "openpilot/selfdrive/ui/ui_state.py": "9891640a0a0f679ec156b1df934c01766bf82c9b",
+        "openpilot/starpilot/galaxy/setting_descriptions.py": "ce62d392e1ad6c729213f1070362d6dfe50c71fc",
+        "openpilot/starpilot/galaxy/settings.py": "78b38443f450a36035c09944296da5fb5de6cd48",
         "openpilot/starpilot/galaxy/toggle_backup.py": "ec92f3fef76f12ef31068975b0fdb9f4ad71b3bd",
-        "openpilot/starpilot/galaxy/web/js/setting-groups.js": "752dffb23a16216aee42c50609c91df71fc0b298",
-        "openpilot/starpilot/galaxy/web/js/settings.js": "851e77bf95b9327bb69cd6003c3295303f3e4371",
+        "openpilot/starpilot/galaxy/web/js/setting-groups.js": "31ce7db1b88eb0355c12cae2c49cc290e0013180",
+        "openpilot/starpilot/galaxy/web/js/settings.js": "b40e6d99c78d8518b469b6c88312772ead1f6bca",
         "openpilot/starpilot/ui/display_owner.py": "988a149cb55382b6bab3069409634113b55d0842",
         "openpilot/starpilot/ui/display_preferences.py": "1157f67b040fb119c474c2fa80942ffac489a764",
         "openpilot/starpilot/ui/feature_settings.py": "1b2880d05e067fae05f9a0fa7ebbdfced43d61b9",
         "openpilot/starpilot/ui/feature_settings_state.py": "70156714261493ffe7474ad0f5cf650d3e1de9d3",
         "openpilot/starpilot/ui/preview_shell.py": "e494fbb89ba7a2ea78d114ccb1c73bbc7eb56aae",
-        "openpilot/starpilot/ui/runtime_app.py": "9a7c98a42e5174b5316b47456ad80915536da5a2",
+        "openpilot/starpilot/ui/runtime_app.py": "bce839a65ba2bdf740592362df58c584ac9217fc",
         "openpilot/starpilot/ui/umbra/menu_icons.py": "dc546e6573658fed9baec1725faff4ab0e3c665a",
-        "openpilot/system/ui/lib/application.py": "866659c9c2dcccded233efe6e34ee7e9a2fa36a6"
+        "openpilot/system/ui/lib/application.py": "5af4c35bb4da78fa915a0a1ba98ce27f7f7fe19f"
       },
       "port": {
         "dashcam": false,
@@ -60,23 +60,23 @@
         },
         {
           "path": "openpilot/selfdrive/ui/ui.py",
-          "size": 8029,
-          "sha256": "78d5d5a8eddcebe7dc6f65d8d022b9d43aa3c7f5a19e18c4afe8131162629f40"
+          "size": 8672,
+          "sha256": "2ef11623914875c89d60cb3d4acf15a0733ae5d3268d34967b9702961f1827de"
         },
         {
           "path": "openpilot/selfdrive/ui/ui_state.py",
-          "size": 35382,
-          "sha256": "3ff464d1fea8d26d6d52196e87687bb4739ac7290572ce9a4e2a6485d965713e"
+          "size": 37834,
+          "sha256": "a3ba670970089ed44987a9fce100f87a2b155e114d1c8c53a84dc045ff07e34d"
         },
         {
           "path": "openpilot/starpilot/galaxy/setting_descriptions.py",
-          "size": 43750,
-          "sha256": "87da48e69539fe7e62a5f60f330c40e1e2ad96de017896ff385df832a1db9df9"
+          "size": 46018,
+          "sha256": "374ca1f77cbb9b0b834f0e7af0ec40981fa2fc827d444d9a4cca20914dee6084"
         },
         {
           "path": "openpilot/starpilot/galaxy/settings.py",
-          "size": 66906,
-          "sha256": "6e9747869c659f1df0b9d4f70e829ab9d899f1a3c73031569ccbb976d5d45c94"
+          "size": 67939,
+          "sha256": "3b4a7f64a52aae622fe17a1a6a27445a059f08af74fc2ec34148da73148cb18a"
         },
         {
           "path": "openpilot/starpilot/galaxy/toggle_backup.py",
@@ -85,13 +85,13 @@
         },
         {
           "path": "openpilot/starpilot/galaxy/web/js/setting-groups.js",
-          "size": 9021,
-          "sha256": "3d4414ed14f35769daa5035ef499cf6c12810cb6ccff62e6820e561232fd2923"
+          "size": 10735,
+          "sha256": "6796583bdcae6eddff821e7fff7493501b08a9ecc4251d762d670fa34770e451"
         },
         {
           "path": "openpilot/starpilot/galaxy/web/js/settings.js",
-          "size": 66326,
-          "sha256": "c9a9558245174a753ac84aa2c5dfb445b06267de4cff00615cacf98f2276d7d9"
+          "size": 68082,
+          "sha256": "21c3b6bd540828a338d74745f17ea89e4a235e731630949a3bc43c86a8c1c5a2"
         },
         {
           "path": "openpilot/starpilot/ui/display_owner.py",
@@ -120,8 +120,8 @@
         },
         {
           "path": "openpilot/starpilot/ui/runtime_app.py",
-          "size": 120545,
-          "sha256": "e780912d8b0de109f860940bbcfe232c3d35b7c2b91d28edf8285989d6e37579"
+          "size": 120811,
+          "sha256": "62c784357ca82755291c8f3e10ee27a61227f61fc7ad59ff4c43364b30ad7e1c"
         },
         {
           "path": "openpilot/starpilot/ui/screen_wake.py",
@@ -130,8 +130,8 @@
         },
         {
           "path": "openpilot/starpilot/ui/see_through.py",
-          "size": 27573,
-          "sha256": "6ee3986e162d67c926ff2de1d1f700b4c43b4a8a0b07ab1382ac199824495ed1"
+          "size": 29301,
+          "sha256": "a8642e9c491273442c6be1f19c230485b45076b2e0801e3818987a2d996bcfba"
         },
         {
           "path": "openpilot/starpilot/ui/see_through_settings.py",
@@ -150,8 +150,8 @@
         },
         {
           "path": "openpilot/system/ui/lib/application.py",
-          "size": 42701,
-          "sha256": "9b84174010ee24b2ca9493775b40808f9705b999f943522ec9da7b761de58787"
+          "size": 43208,
+          "sha256": "a5fd08b601e2c9f7b9e213ee72e3bbd38f78008425799af0164a6d7b0d9c4f84"
         },
         {
           "path": "pictures/see-through-screen.jpg",
